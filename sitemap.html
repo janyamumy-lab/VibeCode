@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🗺️ Site Map — Vibe Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #f0f2ff;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.site-header {
+  background: linear-gradient(135deg,#C77DFF,#FF6B9D,#FFD93D,#6BCB77,#4D96FF);
+  background-size: 300% 300%;
+  animation: bgShift 8s ease infinite;
+  padding: 48px 24px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content:'🌟 ✨ ⭐ 🌈 🎈 🎀 🦋 🌸';
+  position:absolute; top:10px; left:0; right:0;
+  font-size:1.3rem; letter-spacing:18px;
+  opacity:.25; pointer-events:none;
+}
+@keyframes bgShift {
+  0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+}
+.header-title {
+  font-family:'Fredoka One',cursive;
+  font-size: clamp(2.2rem,5vw,3.5rem);
+  color:#fff;
+  text-shadow:3px 3px 0 rgba(0,0,0,.15);
+  margin-bottom:8px;
+}
+.header-sub {
+  color:rgba(255,255,255,.85);
+  font-weight:700; font-size:1.05rem;
+}
+.header-nav {
+  display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:20px;
+}
+.header-nav a {
+  padding:7px 18px; border-radius:50px; background:rgba(255,255,255,.2);
+  color:#fff; font-weight:800; font-size:.88rem; text-decoration:none;
+  border:2px solid rgba(255,255,255,.35); transition:background .2s;
+}
+.header-nav a:hover { background:rgba(255,255,255,.35); }
+
+/* ── Main container ─────────────────────────────────────── */
+.container { max-width:1180px; margin:0 auto; padding:0 20px; }
+
+/* ── Section title ─────────────────────────────────────── */
+.section-head {
+  display:flex; align-items:center; gap:12px;
+  padding:36px 0 20px;
+}
+.section-head h2 {
+  font-family:'Fredoka One',cursive;
+  font-size:1.6rem; color:#444;
+}
+.section-line { flex:1; height:3px; border-radius:2px; background:linear-gradient(90deg,#C77DFF,transparent); }
+
+/* ════════════════════════════════════════════════════════
+   FLOW DIAGRAM
+════════════════════════════════════════════════════════ */
+.flow-wrap {
+  background:#fff; border-radius:24px;
+  padding:36px 28px;
+  box-shadow:0 4px 24px rgba(0,0,0,.08);
+  overflow-x:auto;
+}
+
+.flow-diagram {
+  display:flex; flex-direction:column; align-items:center; gap:0;
+  min-width:640px;
+}
+
+/* Top row */
+.flow-row {
+  display:flex; align-items:center; justify-content:center; gap:0; width:100%;
+}
+
+/* Node box */
+.fnode {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:148px; min-height:90px;
+  border-radius:18px; padding:14px 10px;
+  border:3px solid var(--nc,#C77DFF);
+  background:var(--nbg,#f9f0ff);
+  text-align:center; position:relative;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
+  transition:transform .2s;
+  cursor:default;
+}
+.fnode:hover { transform:translateY(-3px); }
+.fnode .fn-icon  { font-size:2rem; margin-bottom:5px; }
+.fnode .fn-name  { font-family:'Fredoka One',cursive; font-size:.95rem; color:var(--nc,#555); }
+.fnode .fn-file  { font-size:.7rem; font-weight:700; color:#bbb; margin-top:3px; font-family:monospace; }
+
+/* Color themes */
+.fnode.register { --nc:#FF6B9D; --nbg:#fff0f6; }
+.fnode.members  { --nc:#6BCB77; --nbg:#f0faf2; }
+.fnode.dashboard{ --nc:#4D96FF; --nbg:#f0f6ff; }
+.fnode.game     { --nc:#C77DFF; --nbg:#f9f0ff; width:180px; min-height:110px; }
+.fnode.api      { --nc:#FF9A3C; --nbg:#fff8f0; width:130px; min-height:80px; }
+
+/* Arrows */
+.farrow {
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:2px; padding:0 6px;
+}
+.farrow .arrow-line {
+  height:3px; background:var(--ac,#ddd); border-radius:2px;
+  position:relative;
+}
+.farrow .arrow-label {
+  font-size:.68rem; font-weight:800; color:#bbb;
+  white-space:nowrap;
+}
+/* Horizontal arrow */
+.farrow-h { flex-direction:row; }
+.farrow-h .arrow-line { width:48px; height:3px; }
+.farrow-h .arrow-line::after {
+  content:''; position:absolute; right:-1px; top:50%; transform:translateY(-50%);
+  border:6px solid transparent; border-left:9px solid var(--ac,#ddd);
+}
+/* Bidirectional */
+.farrow-h.bi .arrow-line::before {
+  content:''; position:absolute; left:-1px; top:50%; transform:translateY(-50%);
+  border:6px solid transparent; border-right:9px solid var(--ac,#ddd);
+}
+/* Vertical arrow */
+.farrow-v {
+  flex-direction:column; align-items:center; padding:0; width:3px;
+}
+.farrow-v .arrow-line { width:3px; height:48px; }
+.farrow-v .arrow-line::after {
+  content:''; position:absolute; bottom:-1px; left:50%; transform:translateX(-50%);
+  border:6px solid transparent; border-top:9px solid var(--ac,#ddd);
+}
+
+/* Connector vertical segment below center node */
+.flow-col-center {
+  display:flex; flex-direction:column; align-items:center;
+}
+
+/* Sub-screens inside game node */
+.game-screens {
+  display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:10px;
+}
+.gs-chip {
+  font-size:.68rem; font-weight:800; padding:3px 8px;
+  border-radius:50px; background:rgba(199,125,255,.15); color:#C77DFF;
+  white-space:nowrap;
+}
+
+/* DB node */
+.flow-db-row {
+  display:flex; align-items:flex-start; gap:28px; justify-content:center; margin-top:0;
+}
+
+/* Legend */
+.flow-legend {
+  display:flex; gap:20px; flex-wrap:wrap; justify-content:center;
+  margin-top:24px; padding-top:18px; border-top:1px dashed #eee;
+}
+.leg-item {
+  display:flex; align-items:center; gap:7px;
+  font-size:.8rem; font-weight:700; color:#888;
+}
+.leg-line {
+  width:32px; height:3px; border-radius:2px; position:relative;
+}
+.leg-line.single { background:#6BCB77; }
+.leg-line.single::after {
+  content:''; position:absolute; right:-1px; top:50%; transform:translateY(-50%);
+  border:5px solid transparent; border-left:7px solid #6BCB77;
+}
+.leg-line.bi { background:#4D96FF; }
+.leg-line.bi::before {
+  content:''; position:absolute; left:-1px; top:50%; transform:translateY(-50%);
+  border:5px solid transparent; border-right:7px solid #4D96FF;
+}
+.leg-line.bi::after {
+  content:''; position:absolute; right:-1px; top:50%; transform:translateY(-50%);
+  border:5px solid transparent; border-left:7px solid #4D96FF;
+}
+.leg-dot { width:12px; height:12px; border-radius:50%; }
+
+/* ════════════════════════════════════════════════════════
+   PAGE CARDS
+════════════════════════════════════════════════════════ */
+.pages-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:24px;
+  margin-bottom:40px;
+}
+
+.page-card {
+  background:#fff; border-radius:22px;
+  box-shadow:0 4px 20px rgba(0,0,0,.09);
+  overflow:hidden;
+  transition:transform .25s, box-shadow .25s;
+  display:flex; flex-direction:column;
+}
+.page-card:hover { transform:translateY(-5px); box-shadow:0 12px 36px rgba(0,0,0,.13); }
+
+/* ── Mockup preview area ────────────────────────────────── */
+.mockup-shell {
+  width:100%; aspect-ratio:16/10; overflow:hidden;
+  position:relative; flex-shrink:0;
+  border-bottom:3px solid var(--card-color,#eee);
+}
+/* toolbar chrome */
+.mockup-shell::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:22px;
+  background:rgba(0,0,0,.08); z-index:5;
+}
+.mockup-shell::after {
+  content:'● ● ●'; position:absolute; top:4px; left:10px;
+  font-size:.55rem; color:rgba(255,255,255,.7); z-index:6; letter-spacing:3px;
+}
+
+/* ── Card info ──────────────────────────────────────────── */
+.card-info { padding:18px 20px; flex:1; display:flex; flex-direction:column; }
+.card-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:.72rem; font-weight:800; padding:3px 10px; border-radius:50px;
+  background:var(--badge-bg,#f0f0ff); color:var(--card-color,#888);
+  margin-bottom:8px; width:fit-content;
+}
+.card-title {
+  font-family:'Fredoka One',cursive; font-size:1.25rem; color:#333; margin-bottom:4px;
+}
+.card-file {
+  font-size:.75rem; font-family:monospace; font-weight:700; color:#bbb; margin-bottom:10px;
+}
+.card-desc { font-size:.85rem; font-weight:600; color:#777; line-height:1.55; margin-bottom:12px; flex:1; }
+.card-features {
+  display:flex; flex-wrap:wrap; gap:5px; margin-bottom:14px;
+}
+.feat-chip {
+  font-size:.7rem; font-weight:800; padding:3px 9px; border-radius:50px;
+  background:#f5f5f5; color:#888;
+}
+.card-link {
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  padding:10px; border-radius:14px;
+  background:var(--card-color,#C77DFF); color:#fff;
+  font-family:'Fredoka One',cursive; font-size:1rem; text-decoration:none;
+  transition:opacity .2s, transform .2s;
+}
+.card-link:hover { opacity:.88; transform:scale(1.02); }
+
+/* ════════════════════════════════════════════════════════
+   CSS MOCKUPS — each page recreated in miniature
+════════════════════════════════════════════════════════ */
+
+/* ── Shared mockup helpers ────────────────────────────── */
+.mk { position:absolute; border-radius:4px; }
+.mk-grad { background:linear-gradient(135deg,#C77DFF,#FF6B9D,#FFD93D,#6BCB77,#4D96FF); background-size:300% 300%; animation:bgShift 8s ease infinite; }
+.mk-white { background:rgba(255,255,255,.95); border-radius:6px; }
+.mk-shadow { box-shadow:0 2px 8px rgba(0,0,0,.12); }
+
+/* ── 1. register.html ─────────────────────────────────── */
+.mk-register {
+  inset:0; display:flex; align-items:center; justify-content:center;
+  padding-top:22px;
+}
+.mk-register .bg { position:absolute; inset:0; }
+.mk-register .card {
+  position:relative; background:rgba(255,255,255,.96);
+  border-radius:10px; padding:12px 14px; width:68%; z-index:1;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+.mk-register .title-bar { display:flex; flex-direction:column; align-items:center; margin-bottom:10px; }
+.mk-register .r-title {
+  font-family:'Fredoka One',cursive; font-size:.9rem; color:#fff;
+  text-shadow:2px 2px 0 #FF6B9D;
+  position:absolute; top:28px; left:50%; transform:translateX(-50%);
+  white-space:nowrap;
+}
+.mk-field { height:9px; border-radius:5px; background:#f0f0f0; margin-bottom:6px; width:100%; }
+.mk-field.label { height:6px; width:40%; background:#ddd; margin-bottom:4px; border-radius:3px; }
+.mk-btn-grad {
+  height:14px; border-radius:30px; width:100%; margin-top:10px;
+  background:linear-gradient(90deg,#FF6B9D,#FFD93D,#6BCB77,#4D96FF);
+  background-size:200%; animation:bgShift 4s linear infinite;
+}
+.mk-avatar-row {
+  display:flex; gap:4px; margin-bottom:8px; justify-content:center;
+}
+.mk-av { width:16px; height:18px; border-radius:4px; background:#f0f0f0; font-size:.55rem; display:flex; align-items:center; justify-content:center; }
+.mk-section-pill {
+  height:8px; border-radius:20px; width:55%;
+  background:linear-gradient(90deg,#FF6B9D,#C77DFF);
+  margin:8px auto 8px;
+}
+
+/* ── 2. members.php ───────────────────────────────────── */
+.mk-members { inset:0; padding-top:22px; }
+.mk-members .bg { position:absolute; inset:0; }
+.mk-members .content { position:relative; z-index:1; padding:10px 10px 6px; }
+.mk-members .m-title {
+  font-family:'Fredoka One',cursive; font-size:.85rem; color:#fff;
+  text-align:center; text-shadow:2px 2px 0 rgba(0,0,0,.15); margin-bottom:8px;
+}
+.mk-members .nav-row { display:flex; gap:4px; justify-content:center; margin-bottom:8px; }
+.mk-nav-btn { padding:2px 7px; border-radius:20px; background:rgba(255,255,255,.9); font-size:.5rem; font-weight:800; color:#FF6B9D; }
+.mk-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
+.mk-mcard {
+  background:rgba(255,255,255,.95); border-radius:8px; padding:6px 4px;
+  text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.12);
+  position:relative; overflow:hidden;
+}
+.mk-mcard::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--ac,#FF6B9D); }
+.mk-mcard .av { font-size:1.1rem; display:block; }
+.mk-mcard .un { font-family:'Fredoka One',cursive; font-size:.48rem; color:#333; }
+.mk-mcard .bt {
+  font-size:.4rem; font-weight:800; padding:1.5px 5px; border-radius:20px;
+  background:linear-gradient(90deg,#C77DFF,#FF6B9D); color:#fff;
+  display:block; margin:4px auto 0; width:fit-content;
+}
+
+/* ── 3. dashboard.php ─────────────────────────────────── */
+.mk-dashboard { inset:0; background:#f4f6ff; padding-top:22px; display:flex; }
+.mk-sidebar {
+  width:28%; background:linear-gradient(180deg,#C77DFF,#4D96FF);
+  padding:8px 6px; display:flex; flex-direction:column; gap:4px;
+}
+.mk-sidebar .logo { font-family:'Fredoka One',cursive; font-size:.6rem; color:#fff; text-align:center; margin-bottom:6px; }
+.mk-nav-item {
+  padding:3px 6px; border-radius:6px; font-size:.45rem; font-weight:800; color:rgba(255,255,255,.8);
+  display:flex; align-items:center; gap:3px;
+}
+.mk-nav-item.active { background:rgba(255,255,255,.28); color:#fff; }
+.mk-main { flex:1; padding:8px 8px; overflow:hidden; }
+.mk-main-title { font-family:'Fredoka One',cursive; font-size:.65rem; color:#C77DFF; margin-bottom:6px; }
+.mk-stat-row { display:flex; gap:4px; margin-bottom:6px; }
+.mk-stat {
+  flex:1; background:#fff; border-radius:6px; padding:4px 5px;
+  border-top:2.5px solid var(--sc,#C77DFF);
+  box-shadow:0 1px 4px rgba(0,0,0,.08);
+}
+.mk-stat .sv { font-family:'Fredoka One',cursive; font-size:.75rem; color:#333; }
+.mk-stat .sl { font-size:.38rem; font-weight:800; color:#ccc; text-transform:uppercase; }
+.mk-chart-row { display:flex; gap:4px; }
+.mk-chart {
+  background:#fff; border-radius:6px; padding:5px 6px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08); overflow:hidden;
+}
+.mk-chart-title { font-family:'Fredoka One',cursive; font-size:.45rem; color:#555; margin-bottom:4px; }
+.mk-donut {
+  width:34px; height:34px; border-radius:50%; margin:0 auto;
+  background:conic-gradient(#4D96FF 40%,#FF6B9D 40% 75%,#C77DFF 75%);
+  position:relative;
+}
+.mk-donut::after {
+  content:''; position:absolute; inset:8px; border-radius:50%; background:#fff;
+}
+.mk-bars { display:flex; align-items:flex-end; gap:3px; height:34px; }
+.mk-bar { border-radius:2px 2px 0 0; flex:1; }
+.mk-line-chart {
+  width:100%; height:34px; position:relative;
+}
+.mk-line-chart svg { width:100%; height:100%; }
+
+/* ── 4. game.html — Intro screen ─────────────────────── */
+.mk-game-intro { inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:22px; }
+.mk-game-intro .bg { position:absolute; inset:0; }
+.mk-game-intro .content { position:relative; z-index:1; text-align:center; width:75%; }
+.mk-game-intro .g-title {
+  font-family:'Fredoka One',cursive; font-size:.85rem; color:#fff;
+  text-shadow:2px 2px 0 rgba(0,0,0,.15); margin-bottom:8px;
+}
+.mk-game-intro .ui-c {
+  background:rgba(255,255,255,.95); border-radius:10px; padding:10px 14px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18);
+}
+.mk-game-intro .g-input { height:9px; border-radius:5px; background:#f0f0f0; margin-bottom:7px; }
+.mk-chip-row { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px; }
+.mk-chip { padding:2px 6px; border-radius:20px; background:#f0f0ff; border:1.5px solid #e0d8ff; font-size:.45rem; font-weight:800; color:#888; display:flex; align-items:center; gap:2px; }
+.mk-chip.sel { background:#C77DFF; color:#fff; border-color:#C77DFF; }
+
+/* ── 5. game.html — Category screen ──────────────────── */
+.mk-game-cat { inset:0; padding-top:22px; display:flex; flex-direction:column; align-items:center; }
+.mk-game-cat .bg { position:absolute; inset:0; }
+.mk-game-cat .content { position:relative; z-index:1; width:90%; }
+.mk-game-cat .g-title { font-family:'Fredoka One',cursive; font-size:.75rem; color:#fff; text-align:center; margin-bottom:8px; }
+.mk-cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+.mk-cat-card {
+  background:rgba(255,255,255,.95); border-radius:8px; padding:6px 4px;
+  text-align:center; border-top:3px solid var(--cc,#FFD93D);
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.mk-cat-card .icon { font-size:1.2rem; display:block; margin-bottom:3px; }
+.mk-cat-card .nm { font-family:'Fredoka One',cursive; font-size:.45rem; color:#333; }
+.mk-cat-card .stars { font-size:.5rem; }
+
+/* ── 6. game.html — Game Board screen ────────────────── */
+.mk-game-board { inset:0; padding-top:22px; }
+.mk-game-board .bg { position:absolute; inset:0; }
+.mk-game-board .content { position:relative; z-index:1; }
+.mk-hud {
+  height:16px; background:rgba(255,255,255,.2); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 8px;
+}
+.mk-hud-text { font-size:.45rem; font-weight:800; color:#fff; }
+.mk-progress-bar { height:5px; margin:4px 8px; background:rgba(255,255,255,.3); border-radius:5px; overflow:hidden; }
+.mk-progress-fill { height:100%; width:40%; background:#fff; border-radius:5px; }
+.mk-card-grid {
+  display:grid; grid-template-columns:repeat(5,1fr);
+  gap:4px; padding:0 8px;
+}
+.mk-gc {
+  aspect-ratio:3/4; border-radius:4px;
+  border:1.5px solid rgba(255,255,255,.4); font-size:.8rem;
+  display:flex; align-items:center; justify-content:center; cursor:default;
+}
+.mk-gc.back-farm  { background:linear-gradient(135deg,#FFD93D,#FF9A3C); }
+.mk-gc.back-wild  { background:linear-gradient(135deg,#6BCB77,#4CAF50); }
+.mk-gc.back-ocean { background:linear-gradient(135deg,#4D96FF,#1E6FD9); }
+.mk-gc.flipped    { background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+.mk-gc.matched    { background:#fff; box-shadow:0 0 0 2px #6BCB77; }
+
+/* ── 7. game.html — Result screen ─────────────────────── */
+.mk-game-result { inset:0; padding-top:22px; display:flex; align-items:center; justify-content:center; }
+.mk-game-result .bg { position:absolute; inset:0; }
+.mk-game-result .r-card {
+  position:relative; z-index:1; background:rgba(255,255,255,.97);
+  border-radius:12px; padding:10px 14px; width:75%; text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+.mk-stars-row { display:flex; justify-content:center; gap:4px; font-size:1.3rem; margin-bottom:6px; }
+.mk-res-title { font-family:'Fredoka One',cursive; font-size:.7rem; color:#333; margin-bottom:6px; }
+.mk-res-stat-row { display:flex; justify-content:center; gap:5px; margin-bottom:7px; }
+.mk-res-stat { background:#f7f7ff; border-radius:6px; padding:4px 6px; text-align:center; }
+.mk-res-stat .rv { font-family:'Fredoka One',cursive; font-size:.65rem; color:#C77DFF; }
+.mk-res-stat .rl { font-size:.37rem; color:#ccc; font-weight:800; text-transform:uppercase; }
+.mk-vocab-title { height:6px; background:linear-gradient(90deg,#FF6B9D,#C77DFF); border-radius:20px; width:60%; margin:0 auto 6px; }
+.mk-vocab-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; }
+.mk-vocab-item { background:#f5f5ff; border-radius:4px; padding:3px 4px; display:flex; align-items:center; gap:2px; font-size:.45rem; font-weight:700; color:#555; }
+
+/* ── 8. game.html — Progress screen ───────────────────── */
+.mk-game-prog { inset:0; padding-top:22px; display:flex; flex-direction:column; align-items:center; }
+.mk-game-prog .bg { position:absolute; inset:0; }
+.mk-game-prog .p-card {
+  position:relative; z-index:1; background:rgba(255,255,255,.97);
+  border-radius:10px; padding:9px 12px; width:82%;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+}
+.mk-prog-head { display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+.mk-prog-av { font-size:1.1rem; }
+.mk-prog-name { font-family:'Fredoka One',cursive; font-size:.62rem; color:#333; }
+.mk-prog-cats { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-bottom:6px; }
+.mk-prog-cat {
+  border-radius:6px; padding:5px 3px; text-align:center;
+  font-family:'Fredoka One',cursive; font-size:.48rem; color:#555;
+}
+.mk-prog-cat.farm  { background:linear-gradient(135deg,#fffbe6,#fff0b0); }
+.mk-prog-cat.wild  { background:linear-gradient(135deg,#e8faf0,#b8f0c8); }
+.mk-prog-cat.ocean { background:linear-gradient(135deg,#e6f0ff,#b0d0ff); }
+.mk-mastery-track { height:6px; background:#f0f0f0; border-radius:20px; overflow:hidden; margin-bottom:6px; }
+.mk-mastery-fill  { height:100%; width:55%; background:linear-gradient(90deg,#6BCB77,#4D96FF); border-radius:20px; }
+.mk-hist-row { display:flex; gap:4px; padding:3px 0; border-bottom:1px solid #f7f7f7; }
+.mk-hist-cell { font-size:.42rem; font-weight:700; color:#888; }
+
+/* ════════════════════════════════════════════════════════
+   FILE STRUCTURE
+════════════════════════════════════════════════════════ */
+.file-tree {
+  background:#1e1e2e; border-radius:20px; padding:28px 32px;
+  font-family:monospace; color:#cdd6f4;
+  box-shadow:0 4px 24px rgba(0,0,0,.2);
+}
+.ft-header {
+  display:flex; align-items:center; gap:10px; margin-bottom:20px;
+}
+.ft-dots { display:flex; gap:6px; }
+.ft-dot { width:12px; height:12px; border-radius:50%; }
+.ft-title { font-size:.82rem; color:#6c7086; font-family:'Nunito',sans-serif; font-weight:700; }
+.ft-line { line-height:1.9; font-size:.88rem; }
+.ft-folder { color:#89b4fa; }
+.ft-file   { color:#a6e3a1; }
+.ft-file.php  { color:#f38ba8; }
+.ft-file.sql  { color:#fab387; }
+.ft-file.html { color:#a6e3a1; }
+.ft-comment   { color:#6c7086; }
+.ft-badge {
+  display:inline-block; padding:1px 7px; border-radius:4px; font-size:.7rem;
+  font-family:'Nunito',sans-serif; font-weight:800; margin-left:8px;
+  vertical-align:middle;
+}
+.ft-badge.new  { background:#a6e3a1; color:#1e1e2e; }
+.ft-badge.api  { background:#89b4fa; color:#1e1e2e; }
+.ft-badge.db   { background:#fab387; color:#1e1e2e; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width:760px) {
+  .pages-grid { grid-template-columns:1fr 1fr; }
+  .mk-dashboard .mk-sidebar { display:none; }
+  .mk-dashboard .mk-main { padding:8px; }
+}
+@media (max-width:500px) {
+  .pages-grid { grid-template-columns:1fr; }
+}
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────── -->
+<header class="site-header">
+  <h1 class="header-title">🗺️ Site Map</h1>
+  <p class="header-sub">Vibe Club — Member System · ภาพรวมทุกหน้าของระบบ</p>
+  <nav class="header-nav">
+    <a href="register.html">📝 Register</a>
+    <a href="members.php">👥 Members</a>
+    <a href="dashboard.php">📊 Dashboard</a>
+    <a href="game.html">🎮 Game</a>
+  </nav>
+</header>
+
+<div class="container">
+
+<!-- ════════════════════════════════════════════════════
+     FLOW DIAGRAM
+════════════════════════════════════════════════════ -->
+<div class="section-head">
+  <h2>🔗 Page Flow</h2>
+  <div class="section-line"></div>
+</div>
+
+<div class="flow-wrap">
+  <div class="flow-diagram">
+
+    <!-- Row 1: Register → Members ↔ Dashboard -->
+    <div class="flow-row">
+
+      <div class="fnode register">
+        <span class="fn-icon">📝</span>
+        <div class="fn-name">Register</div>
+        <div class="fn-file">register.html</div>
+      </div>
+
+      <div class="farrow farrow-h" style="--ac:#FF6B9D;">
+        <div class="arrow-line" style="width:40px;"></div>
+        <div class="arrow-label">สมัครสมาชิก</div>
+      </div>
+
+      <div class="fnode members">
+        <span class="fn-icon">👥</span>
+        <div class="fn-name">Members</div>
+        <div class="fn-file">members.php</div>
+      </div>
+
+      <div class="farrow farrow-h bi" style="--ac:#4D96FF;">
+        <div class="arrow-line" style="width:40px;"></div>
+        <div class="arrow-label">ดูสมาชิก</div>
+      </div>
+
+      <div class="fnode dashboard">
+        <span class="fn-icon">📊</span>
+        <div class="fn-name">Dashboard</div>
+        <div class="fn-file">dashboard.php</div>
+      </div>
+
+    </div><!-- /flow-row -->
+
+    <!-- Vertical connector from Members down -->
+    <div style="display:flex;flex-direction:column;align-items:center;margin-left:-372px;">
+      <div class="farrow-v" style="--ac:#C77DFF;">
+        <div class="arrow-line"></div>
+        <div class="arrow-label" style="font-size:.65rem;font-weight:800;color:#bbb;">เล่นเกม</div>
+      </div>
+    </div>
+
+    <!-- Row 2: Game node -->
+    <div class="flow-row" style="margin-top:-4px;margin-left:-372px;">
+      <div class="fnode game">
+        <span class="fn-icon">🎮</span>
+        <div class="fn-name">Word Match Game</div>
+        <div class="fn-file">game.html</div>
+        <div class="game-screens">
+          <span class="gs-chip">① Intro</span>
+          <span class="gs-chip">② Category</span>
+          <span class="gs-chip">③ Game Board</span>
+          <span class="gs-chip">④ Result</span>
+          <span class="gs-chip">⑤ Progress</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- APIs row -->
+    <div style="margin-top:24px;width:100%;border-top:1px dashed #eee;padding-top:20px;">
+      <div style="text-align:center;font-size:.72rem;font-weight:800;color:#bbb;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px;">⚙️ Backend APIs (PHP)</div>
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <div class="fnode api" style="--nc:#FF6B9D;--nbg:#fff0f6;">
+          <span class="fn-icon" style="font-size:1.3rem;">👤</span>
+          <div class="fn-name" style="font-size:.8rem;">Member API</div>
+          <div class="fn-file">member_api.php</div>
+        </div>
+        <div class="fnode api" style="--nc:#C77DFF;--nbg:#f9f0ff;">
+          <span class="fn-icon" style="font-size:1.3rem;">🎮</span>
+          <div class="fn-name" style="font-size:.8rem;">Game API</div>
+          <div class="fn-file">game_api.php</div>
+        </div>
+        <div class="fnode api" style="--nc:#6BCB77;--nbg:#f0faf2;">
+          <span class="fn-icon" style="font-size:1.3rem;">🗄️</span>
+          <div class="fn-name" style="font-size:.8rem;">MySQL DB</div>
+          <div class="fn-file">members_db</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /flow-diagram -->
+
+  <!-- Legend -->
+  <div class="flow-legend">
+    <div class="leg-item"><div class="leg-line single"></div> ลิงก์ทางเดียว</div>
+    <div class="leg-item"><div class="leg-line bi"></div> ลิงก์สองทาง</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#FF6B9D;"></div> หน้าแบบ HTML</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#4D96FF;"></div> หน้าแบบ PHP</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#FF9A3C;"></div> API / Backend</div>
+  </div>
+</div><!-- /flow-wrap -->
+
+<!-- ════════════════════════════════════════════════════
+     PAGE CARDS — Main Pages
+════════════════════════════════════════════════════ -->
+<div class="section-head">
+  <h2>📄 หน้าหลัก (Main Pages)</h2>
+  <div class="section-line"></div>
+</div>
+
+<div class="pages-grid">
+
+  <!-- ── Card 1: Register ─────────────────────────────── -->
+  <div class="page-card" style="--card-color:#FF6B9D;--badge-bg:#fff0f6;">
+    <div class="mockup-shell">
+      <div class="mk-register" style="position:absolute;inset:0;">
+        <div class="bg mk-grad"></div>
+        <span class="r-title" style="position:absolute;top:26px;left:50%;transform:translateX(-50%);font-family:'Fredoka One',cursive;font-size:.8rem;color:#fff;text-shadow:2px 2px 0 #FF6B9D;white-space:nowrap;z-index:2;">🌟 Join the Club!</span>
+        <div style="position:relative;z-index:1;background:rgba(255,255,255,.96);border-radius:10px;padding:10px 12px;width:68%;box-shadow:0 4px 14px rgba(0,0,0,.18);margin-top:18px;">
+          <div class="mk-section-pill" style="margin:0 auto 7px;width:65%;height:6px;"></div>
+          <div class="mk-field label"></div>
+          <div class="mk-field" style="margin-bottom:5px;"></div>
+          <div class="mk-field label"></div>
+          <div class="mk-field" style="margin-bottom:5px;"></div>
+          <div class="mk-section-pill" style="margin:6px auto;width:70%;"></div>
+          <div class="mk-field label"></div>
+          <div class="mk-field" style="margin-bottom:5px;"></div>
+          <!-- Avatar row -->
+          <div class="mk-avatar-row">
+            <div class="mk-av" style="background:#fff0f6;border:1.5px solid #FF6B9D;">🌟</div>
+            <div class="mk-av">🦄</div><div class="mk-av">🐶</div>
+            <div class="mk-av">🐱</div><div class="mk-av">🐸</div>
+          </div>
+          <div class="mk-btn-grad"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <span class="card-badge">📝 HTML · Static</span>
+      <div class="card-title">สมัครสมาชิก</div>
+      <div class="card-file">register.html</div>
+      <p class="card-desc">หน้าลงทะเบียนสมาชิกใหม่ กรอกข้อมูลส่วนตัว เลือก Avatar และสีโปรด พร้อมธีมสีสันสดใสสำหรับเด็ก</p>
+      <div class="card-features">
+        <span class="feat-chip">📋 แบบฟอร์ม</span>
+        <span class="feat-chip">🎭 Avatar picker</span>
+        <span class="feat-chip">🎨 Color picker</span>
+        <span class="feat-chip">✅ Validation</span>
+        <span class="feat-chip">🎉 Success screen</span>
+      </div>
+      <a href="register.html" class="card-link" style="background:#FF6B9D;">🚀 เปิดหน้านี้</a>
+    </div>
+  </div>
+
+  <!-- ── Card 2: Members ──────────────────────────────── -->
+  <div class="page-card" style="--card-color:#6BCB77;--badge-bg:#f0faf2;">
+    <div class="mockup-shell">
+      <div class="mk-members" style="position:absolute;inset:0;">
+        <div class="bg mk-grad" style="background:linear-gradient(135deg,#4D96FF,#6BCB77,#FFD93D,#FF6B9D);background-size:300% 300%;animation:bgShift 8s ease infinite;"></div>
+        <div class="content">
+          <div class="m-title">👥 Our Members</div>
+          <div class="nav-row" style="display:flex;gap:4px;justify-content:center;margin-bottom:8px;">
+            <div class="mk-nav-btn">➕ Register</div>
+            <div class="mk-nav-btn" style="color:#C77DFF;">🎮 Play Game!</div>
+            <div class="mk-nav-btn" style="color:#4D96FF;">📊 Dashboard</div>
+          </div>
+          <div class="mk-cards">
+            <div class="mk-mcard" style="--ac:#FF6B9D;"><span class="av">🦄</span><div class="un">platuth</div><span class="bt">🎮 Play!</span></div>
+            <div class="mk-mcard" style="--ac:#4D96FF;"><span class="av">🐯</span><div class="un">max99</div><span class="bt">🎮 Play!</span></div>
+            <div class="mk-mcard" style="--ac:#6BCB77;"><span class="av">🐼</span><div class="un">nook</div><span class="bt">🎮 Play!</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <span class="card-badge">🐘 PHP · Dynamic</span>
+      <div class="card-title">รายชื่อสมาชิก</div>
+      <div class="card-file">members.php</div>
+      <p class="card-desc">แสดงรายชื่อสมาชิกทั้งหมดในรูปแบบ Card Grid พร้อมปุ่ม 🎮 Play Game! บนแต่ละการ์ดเพื่อไปเล่นเกมได้เลย</p>
+      <div class="card-features">
+        <span class="feat-chip">🃏 Member cards</span>
+        <span class="feat-chip">🎮 Game button</span>
+        <span class="feat-chip">📊 Stats bar</span>
+        <span class="feat-chip">🏷️ Gender badge</span>
+        <span class="feat-chip">🎨 Color accent</span>
+      </div>
+      <a href="members.php" class="card-link" style="background:#6BCB77;">👥 เปิดหน้านี้</a>
+    </div>
+  </div>
+
+  <!-- ── Card 3: Dashboard ────────────────────────────── -->
+  <div class="page-card" style="--card-color:#4D96FF;--badge-bg:#f0f6ff;">
+    <div class="mockup-shell">
+      <div class="mk-dashboard" style="position:absolute;inset:0;">
+        <div class="mk-sidebar">
+          <div class="logo">🌟 Vibe</div>
+          <div class="mk-nav-item active">📊 Dashboard</div>
+          <div class="mk-nav-item">👥 Members</div>
+          <div class="mk-nav-item">➕ Register</div>
+          <div class="mk-nav-item">🎮 Game</div>
+        </div>
+        <div class="mk-main">
+          <div class="mk-main-title">📊 Dashboard</div>
+          <div class="mk-stat-row">
+            <div class="mk-stat" style="--sc:#C77DFF;"><div class="sv">1</div><div class="sl">Members</div></div>
+            <div class="mk-stat" style="--sc:#4D96FF;"><div class="sv">0</div><div class="sl">Boys</div></div>
+            <div class="mk-stat" style="--sc:#FF6B9D;"><div class="sv">1</div><div class="sl">Girls</div></div>
+            <div class="mk-stat" style="--sc:#6BCB77;"><div class="sv">🦄</div><div class="sl">Newest</div></div>
+          </div>
+          <div class="mk-chart-row">
+            <div class="mk-chart" style="flex:0 0 42%;">
+              <div class="mk-chart-title">Gender</div>
+              <div class="mk-donut"></div>
+            </div>
+            <div class="mk-chart" style="flex:1;">
+              <div class="mk-chart-title">Age Groups</div>
+              <div class="mk-bars">
+                <div class="mk-bar" style="height:60%;background:#FFD93D;"></div>
+                <div class="mk-bar" style="height:40%;background:#6BCB77;"></div>
+                <div class="mk-bar" style="height:80%;background:#4D96FF;"></div>
+                <div class="mk-bar" style="height:30%;background:#C77DFF;"></div>
+                <div class="mk-bar" style="height:20%;background:#FF6B9D;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <span class="card-badge">📊 PHP · Charts</span>
+      <div class="card-title">แดชบอร์ด</div>
+      <div class="card-file">dashboard.php</div>
+      <p class="card-desc">สรุปข้อมูลสมาชิกทั้งหมดด้วยกราฟและสถิติ แสดง Gender Split, Age Groups, Registration Timeline และ Member Table</p>
+      <div class="card-features">
+        <span class="feat-chip">📈 Chart.js</span>
+        <span class="feat-chip">🍩 Donut chart</span>
+        <span class="feat-chip">📊 Bar chart</span>
+        <span class="feat-chip">📉 Line chart</span>
+        <span class="feat-chip">🗂️ Sidebar nav</span>
+      </div>
+      <a href="dashboard.php" class="card-link" style="background:#4D96FF;">📊 เปิดหน้านี้</a>
+    </div>
+  </div>
+
+</div><!-- /pages-grid main -->
+
+<!-- ════════════════════════════════════════════════════
+     GAME SCREENS
+════════════════════════════════════════════════════ -->
+<div class="section-head">
+  <h2>🎮 Word Match Game — 5 หน้าจอในเกม</h2>
+  <div class="section-line"></div>
+</div>
+
+<div class="pages-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+
+  <!-- ── Screen 1: Intro ──────────────────────────────── -->
+  <div class="page-card" style="--card-color:#C77DFF;--badge-bg:#f9f0ff;">
+    <div class="mockup-shell">
+      <div class="mk-game-intro" style="position:absolute;inset:0;">
+        <div class="bg mk-grad"></div>
+        <div class="content">
+          <div class="g-title">🐾 Animal Word Match!</div>
+          <div style="font-size:.55rem;color:rgba(255,255,255,.85);font-weight:800;text-align:center;margin-bottom:7px;">จับคู่รูปภาพ + คำศัพท์</div>
+          <div class="ui-c">
+            <div style="font-size:.5rem;font-weight:800;color:#888;margin-bottom:4px;">👦 ชื่อเล่นของหนู</div>
+            <div class="g-input"></div>
+            <div class="mk-chip-row">
+              <div class="mk-chip sel">🦄 platuth</div>
+              <div class="mk-chip">🐯 max</div>
+            </div>
+            <div style="height:11px;border-radius:30px;background:linear-gradient(90deg,#C77DFF,#FF6B9D);"></div>
+            <div style="height:9px;border-radius:30px;background:#f0f0f0;margin-top:5px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <span class="card-badge">① Intro Screen</span>
+      <div class="card-title">หน้าเข้าเกม</div>
+      <div class="card-file">game.html</div>
+      <p class="card-desc">พิมพ์ชื่อหรือเลือกจากรายชื่อสมาชิก รองรับ URL param <code style="background:#f5f5f5;padding:1px 5px;border-radius:4px;font-size:.8em;">?player=xxx</code></p>
+      <div class="card-features">
+        <span class="feat-chip">👤 Name input</span>
+        <span class="feat-chip">🔗 URL param</span>
+        <span class="feat-chip">👥 Member chips</span>
+      </div>
+      <a href="game.html" class="card-link" style="background:#C77DFF;">🎮 เปิดเกม</a>
+    </div>
+  </div>
+
+  <!-- ── Screen 2: Category ───────────────────────────── -->
+  <div class="page-card" style="--card-color:#FF9A3C;--badge-bg:#fff8f0;">
+    <div class="mockup-shell">
+      <div class="mk-game-cat" style="position:absolute;inset:0;">
+        <div class="bg mk-grad"></div>
+        <div class="content" style="padding-top:10px;">
+          <div class="g-title">🌍 เลือกหมวดหมู่</div>
+          <div class="mk-cat-grid">
+            <div class="mk-cat-card" style="--cc:#FFD93D;"><span class="icon">🚜</span><div class="nm">Farm</div><div class="stars">☆☆☆</div></div>
+            <div class="mk-cat-card" style="--cc:#6BCB77;"><span class="icon">🌳</span><div class="nm">Wild</div><div class="stars">⭐⭐☆</div></div>
+            <div class="mk-cat-card" style="--cc:#4D96FF;"><span class="icon">🌊</span><div class="nm">Ocean</div><div class="stars">☆☆☆</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <span class="card-badge">② Category Screen</span>
+      <div class="card-title">เลือกหมวดสัตว์</div>
+      <div class="card-file">game.html</div>
+      <p class="card-desc">3 หมวดหมู่: 🚜 Farm · 🌳 Wild · 🌊 Ocean แสดงดาวสูงสุดที่เคยได้บนแต่ละหมวด</p>
+      <div class="card-features">
+        <span class="feat-chip">🚜 Farm Animals</span>
+        <span class="feat-chip">🌳 Wild Animals</span>
+        <span class="feat-chip">🌊 Ocean Animals</span>
+        <span class="feat-chip">⭐ Best stars</span>
+      </div>
+      <a href="game.html" class="card-link" style="background:#FF9A3C;">🌍 เลือกหมวด</a>
+    </div>
+  </div>
+
+  <!-- ── Screen 3: Game Board ─────────────────────────── -->
+  <div class="page-card" style="--card-color:#FFD93D;--badge-bg:#fffbe6;">
+    <div class="mockup-shell">
+      <div class="mk-game-board" style="position:absolute;inset:0;">
+        <div class="bg mk-grad"></div>
+        <div class="content">
+          <div class="mk-hud">
+            <span class="mk-hud-text">◀</span>
+            <span class="mk-hud-text">Farm Animals 🚜</span>
+            <span class="mk-hud-text">⏱ 0:24 &nbsp; 🖱 8</span>
+          </div>
+          <div class="mk-progress-bar"><div class="mk-progress-fill"></div></div>
+          <div class="mk-card-grid">
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc flipped" style="font-size:.85rem;">🐄</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc matched" style="font-size:.85rem;">🐷</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc flipped" style="font-size:.5rem;font-family:'Fredoka One',cursive;color:#333;">COW<br><span style="font-size:.38rem;color:#bbb;">วัว</span></div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc matched" style="font-size:.5rem;font-family:'Fredoka One',cursive;color:#333;">PIG<br><span style="font-size:.38rem;color:#bbb;">หมู</span></div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+            <div class="mk-gc back-farm">🚜</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <span class="card-badge">③ Game Board</span>
+      <div class="card-title">หน้าเล่นเกม</div>
+      <div class="card-file">game.html</div>
+      <p class="card-desc">กริด 20 ใบ (5×4) แบ่งเป็น emoji 10 ใบ + คำศัพท์ 10 ใบ พลิกหาคู่ให้ครบ มีเสียงและ popup เมื่อจับคู่สำเร็จ</p>
+      <div class="card-features">
+        <span class="feat-chip">🃏 20 cards</span>
+        <span class="feat-chip">🔊 Sound FX</span>
+        <span class="feat-chip">💬 Match popup</span>
+        <span class="feat-chip">⏱ Timer</span>
+        <span class="feat-chip">📊 Progress bar</span>
+      </div>
+      <a href="game.html" class="card-link" style="background:#d4a000;color:#fff;">🃏 เล่นเกม</a>
+    </div>
+  </div>
+
+  <!-- ── Screen 4: Result ─────────────────────────────── -->
+  <div class="page-card" style="--card-color:#6BCB77;--badge-bg:#f0faf2;">
+    <div class="mockup-shell">
+      <div class="mk-game-result" style="position:absolute;inset:0;">
+        <div class="bg mk-grad"></div>
+        <div class="r-card">
+          <div style="font-family:'Fredoka One',cursive;font-size:.65rem;color:#333;margin-bottom:5px;">🚜 Farm Animals</div>
+          <div class="mk-stars-row">⭐⭐⭐</div>
+          <div style="font-family:'Fredoka One',cursive;font-size:.62rem;color:#555;margin-bottom:5px;">🎉 เก่งมากเลย! Perfect!</div>
+          <div class="mk-res-stat-row">
+            <div class="mk-res-stat"><div class="rv">0:38</div><div class="rl">⏱ เวลา</div></div>
+            <div class="mk-res-stat"><div class="rv">12</div><div class="rl">🖱 ครั้ง</div></div>
+            <div class="mk-res-stat"><div class="rv">10/10</div><div class="rl">✅ คู่</div></div>
+          </div>
+          <div class="mk-vocab-title"></div>
+          <div class="mk-vocab-grid">
+            <div class="mk-vocab-item">🐄 COW = วัว</div>
+            <div class="mk-vocab-item">🐷 PIG = หมู</div>
+            <div class="mk-vocab-item">🐔 HEN = ไก่</div>
+            <div class="mk-vocab-item">🐑 SHEEP = แกะ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <span class="card-badge">④ Result Screen</span>
+      <div class="card-title">ผลการเล่น</div>
+      <div class="card-file">game.html</div>
+      <p class="card-desc">แสดง 1-3 ดาว + เวลา + จำนวนครั้งที่ลอง + สรุปคำศัพท์ทั้ง 10 คำ พร้อม confetti สำหรับ 3 ดาว</p>
+      <div class="card-features">
+        <span class="feat-chip">⭐ 1–3 Stars</span>
+        <span class="feat-chip">🎊 Confetti</span>
+        <span class="feat-chip">📚 Vocab list</span>
+        <span class="feat-chip">💾 Auto save</span>
+      </div>
+      <a href="game.html" class="card-link" style="background:#6BCB77;">🏆 ดูผลลัพธ์</a>
+    </div>
+  </div>
+
+  <!-- ── Screen 5: Progress ───────────────────────────── -->
+  <div class="page-card" style="--card-color:#FF6B9D;--badge-bg:#fff0f6;">
+    <div class="mockup-shell">
+      <div class="mk-game-prog" style="position:absolute;inset:0;">
+        <div class="bg mk-grad"></div>
+        <div class="p-card" style="margin-top:6px;">
+          <div class="mk-prog-head">
+            <span class="mk-prog-av">🦄</span>
+            <div>
+              <div class="mk-prog-name">platuth</div>
+              <div style="font-size:.42rem;font-weight:700;color:#bbb;">เล่นแล้ว 3 ครั้ง</div>
+            </div>
+          </div>
+          <div class="mk-prog-cats">
+            <div class="mk-prog-cat farm">🚜<br>⭐⭐⭐</div>
+            <div class="mk-prog-cat wild">🌳<br>⭐⭐☆</div>
+            <div class="mk-prog-cat ocean">🌊<br>☆☆☆</div>
+          </div>
+          <div style="font-size:.45rem;font-weight:800;color:#bbb;margin-bottom:3px;text-transform:uppercase;">🏅 ความเชี่ยวชาญ</div>
+          <div class="mk-mastery-track"><div class="mk-mastery-fill"></div></div>
+          <div class="mk-hist-row">
+            <div class="mk-hist-cell" style="background:#fffbe6;padding:1px 4px;border-radius:3px;">🚜Farm</div>
+            <div class="mk-hist-cell" style="margin-left:3px;">⭐⭐⭐ &nbsp; 12x &nbsp; 0:38</div>
+          </div>
+          <div class="mk-hist-row">
+            <div class="mk-hist-cell" style="background:#e8faf0;padding:1px 4px;border-radius:3px;">🌳Wild</div>
+            <div class="mk-hist-cell" style="margin-left:3px;">⭐⭐☆ &nbsp; 18x &nbsp; 1:12</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-info">
+      <span class="card-badge">⑤ Progress Screen</span>
+      <div class="card-title">ความก้าวหน้า</div>
+      <div class="card-file">game.html</div>
+      <p class="card-desc">แสดงดาวสูงสุดแต่ละหมวด, Mastery bar รวม 3 หมวด, ประวัติการเล่น ข้อมูลบันทึกลง MySQL + localStorage</p>
+      <div class="card-features">
+        <span class="feat-chip">⭐ Best stars</span>
+        <span class="feat-chip">📈 Mastery bar</span>
+        <span class="feat-chip">📋 History</span>
+        <span class="feat-chip">🗄️ MySQL + LS</span>
+      </div>
+      <a href="game.html" class="card-link" style="background:#FF6B9D;">📊 ดูความก้าวหน้า</a>
+    </div>
+  </div>
+
+</div><!-- /game screens grid -->
+
+<!-- ════════════════════════════════════════════════════
+     FILE STRUCTURE
+════════════════════════════════════════════════════ -->
+<div class="section-head">
+  <h2>📁 โครงสร้างไฟล์</h2>
+  <div class="section-line"></div>
+</div>
+
+<div class="file-tree">
+  <div class="ft-header">
+    <div class="ft-dots">
+      <div class="ft-dot" style="background:#ff5f57;"></div>
+      <div class="ft-dot" style="background:#febc2e;"></div>
+      <div class="ft-dot" style="background:#28c840;"></div>
+    </div>
+    <div class="ft-title">htdocs / Vibe /</div>
+  </div>
+
+  <div class="ft-line">
+    <span class="ft-folder">📁 Vibe/</span>
+    <span class="ft-comment">&nbsp;&nbsp;&nbsp;— Project root (XAMPP)</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px;">
+    <span class="ft-file ft-file--html">📄 register.html</span>
+    <span class="ft-badge new" style="background:#a6e3a1;">PAGE</span>
+    <span class="ft-comment">&nbsp;&nbsp;สมัครสมาชิกใหม่</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px;">
+    <span class="ft-file ft-file--php">📄 members.php</span>
+    <span class="ft-badge new" style="background:#f38ba8;">PAGE</span>
+    <span class="ft-comment">&nbsp;&nbsp;รายชื่อสมาชิกทั้งหมด</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px;">
+    <span class="ft-file ft-file--php">📄 dashboard.php</span>
+    <span class="ft-badge new" style="background:#f38ba8;">PAGE</span>
+    <span class="ft-comment">&nbsp;&nbsp;สรุปข้อมูลและกราฟ</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px;">
+    <span class="ft-file ft-file--html">📄 game.html</span>
+    <span class="ft-badge new" style="background:#a6e3a1;">PAGE</span>
+    <span class="ft-comment">&nbsp;&nbsp;เกมจับคู่คำศัพท์ (5 screens)</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px;">
+    <span class="ft-file ft-file--html">📄 sitemap.html</span>
+    <span class="ft-badge new" style="background:#cba6f7;">MAP</span>
+    <span class="ft-comment">&nbsp;&nbsp;แผนผังเว็บไซต์ (หน้านี้)</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px; margin-top:8px;">
+    <span class="ft-file ft-file--php" style="color:#89b4fa;">📄 member_api.php</span>
+    <span class="ft-badge api">API</span>
+    <span class="ft-comment">&nbsp;&nbsp;POST register · GET list</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px;">
+    <span class="ft-file ft-file--php" style="color:#89b4fa;">📄 game_api.php</span>
+    <span class="ft-badge api">API</span>
+    <span class="ft-comment">&nbsp;&nbsp;POST score · GET progress/leaderboard</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px; margin-top:8px;">
+    <span class="ft-file ft-file--sql">📄 members_schema.sql</span>
+    <span class="ft-badge db">DB</span>
+    <span class="ft-comment">&nbsp;&nbsp;ตาราง members</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px;">
+    <span class="ft-file ft-file--sql">📄 game_schema.sql</span>
+    <span class="ft-badge db">DB</span>
+    <span class="ft-comment">&nbsp;&nbsp;ตาราง game_scores (auto-create)</span>
+  </div>
+  <div class="ft-line" style="padding-left:20px; margin-top:8px;">
+    <span class="ft-comment">📦 Database: members_db</span>
+  </div>
+  <div class="ft-line" style="padding-left:40px;">
+    <span class="ft-file ft-file--sql">🗄️ members</span>
+    <span class="ft-comment">&nbsp;&nbsp;id · username · full_name · email · password_hash · birthday · gender · fav_color · avatar</span>
+  </div>
+  <div class="ft-line" style="padding-left:40px;">
+    <span class="ft-file ft-file--sql">🗄️ game_scores</span>
+    <span class="ft-comment">&nbsp;&nbsp;id · player_name · category · stars · pairs_found · attempts · time_sec · played_at</span>
+  </div>
+</div>
+
+<p style="text-align:center;margin-top:32px;color:#bbb;font-weight:700;font-size:.85rem;">
+  🌟 Vibe Club Member System · Built with PHP + MySQL + Vanilla JS
+</p>
+
+</div><!-- /container -->
+</body>
+</html>

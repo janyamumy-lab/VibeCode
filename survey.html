@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Survey</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      color: #1a202c;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2d3748;
+    }
+
+    header p {
+      color: #718096;
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1.4rem;
+      border: 2px solid #4f46e5;
+      border-radius: 999px;
+      background: transparent;
+      color: #4f46e5;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: #4f46e5;
+      color: #fff;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 480px;
+      padding: 2rem;
+    }
+
+    /* ---- FORM ---- */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 0.4rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      color: #2d3748;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+
+    input:focus { border-color: #4f46e5; }
+
+    input.error { border-color: #e53e3e; }
+
+    .error-msg {
+      font-size: 0.8rem;
+      color: #e53e3e;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .submit-btn:hover { background: #4338ca; }
+    .submit-btn:active { transform: scale(0.98); }
+
+    /* ---- SUCCESS BANNER ---- */
+    .success-banner {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      background: #f0fff4;
+      border: 2px solid #68d391;
+      border-radius: 0.6rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
+      color: #276749;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .success-banner.visible { display: flex; }
+
+    .success-banner .icon { font-size: 1.4rem; }
+
+    /* ---- SUBMISSIONS ---- */
+    #tab-submissions { display: none; }
+
+    .submissions-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .submissions-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2d3748;
+    }
+
+    .badge {
+      background: #4f46e5;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+    }
+
+    .clear-btn {
+      font-size: 0.8rem;
+      color: #e53e3e;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .clear-btn:hover { text-decoration: underline; }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 0;
+      color: #a0aec0;
+    }
+
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+    .entry-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .entry-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 0.6rem;
+      padding: 0.9rem 1rem;
+    }
+
+    .entry-card .entry-name {
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 0.25rem;
+    }
+
+    .entry-card .entry-detail {
+      font-size: 0.85rem;
+      color: #718096;
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .entry-card .entry-detail + .entry-detail { margin-top: 0.15rem; }
+
+    .entry-card .entry-time {
+      font-size: 0.75rem;
+      color: #cbd5e0;
+      margin-top: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>User Survey</h1>
+    <p>We'd love to get to know you better.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('form')">Survey Form</button>
+    <button class="tab-btn" onclick="showTab('submissions')">Submissions</button>
+  </div>
+
+  <!-- FORM TAB -->
+  <div id="tab-form" class="card">
+
+    <div class="success-banner" id="successBanner">
+      <span class="icon">✅</span>
+      <span>Thank you! Your response has been recorded.</span>
+    </div>
+
+    <form id="surveyForm" novalidate>
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="e.g. Jane Smith" autocomplete="name" />
+        <span class="error-msg" id="nameErr">Please enter your full name.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. jane@example.com" autocomplete="email" />
+        <span class="error-msg" id="emailErr">Please enter a valid email address.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile" placeholder="e.g. +1 555 000 1234" autocomplete="tel" />
+        <span class="error-msg" id="mobileErr">Please enter a valid mobile number (7–15 digits).</span>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Survey</button>
+
+    </form>
+  </div>
+
+  <!-- SUBMISSIONS TAB -->
+  <div id="tab-submissions" class="card">
+    <div class="submissions-header">
+      <h2>Responses <span class="badge" id="countBadge">0</span></h2>
+      <button class="clear-btn" onclick="clearAll()">Clear All</button>
+    </div>
+    <div id="entriesList"></div>
+  </div>
+
+  <script>
+    const API = 'http://localhost/survey/api.php';
+
+    // ---- Tab switching ----
+    function showTab(tab) {
+      document.getElementById('tab-form').style.display = tab === 'form' ? 'block' : 'none';
+      document.getElementById('tab-submissions').style.display = tab === 'submissions' ? 'block' : 'none';
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', (i === 0 && tab === 'form') || (i === 1 && tab === 'submissions'));
+      });
+      if (tab === 'submissions') renderSubmissions();
+    }
+
+    // ---- Validation helpers ----
+    function setError(inputId, errId, show, msg) {
+      const input = document.getElementById(inputId);
+      const err   = document.getElementById(errId);
+      input.classList.toggle('error', show);
+      if (msg) err.textContent = msg;
+      err.classList.toggle('visible', show);
+    }
+
+    function validateEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+    }
+
+    function validateMobile(v) {
+      const digits = v.replace(/[\s\-().+]/g, '');
+      return /^\d{7,15}$/.test(digits);
+    }
+
+    // ---- Form submission ----
+    document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const name   = document.getElementById('name').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+
+      let valid = true;
+
+      if (!name) { setError('name', 'nameErr', true, 'Please enter your full name.'); valid = false; }
+      else         setError('name', 'nameErr', false);
+
+      if (!validateEmail(email)) { setError('email', 'emailErr', true, 'Please enter a valid email address.'); valid = false; }
+      else                         setError('email', 'emailErr', false);
+
+      if (!validateMobile(mobile)) { setError('mobile', 'mobileErr', true, 'Please enter a valid mobile number (7–15 digits).'); valid = false; }
+      else                           setError('mobile', 'mobileErr', false);
+
+      if (!valid) return;
+
+      const btn = this.querySelector('.submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting…';
+
+      try {
+        const res  = await fetch(`${API}/submit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, mobile }),
+        });
+        const json = await res.json();
+
+        if (!res.ok) {
+          // Show server-side validation errors if any
+          const msgs = (json.errors || ['Server error. Please try again.']).join(' ');
+          alert(msgs);
+          return;
+        }
+
+        this.reset();
+        document.getElementById('successBanner').classList.add('visible');
+        setTimeout(() => document.getElementById('successBanner').classList.remove('visible'), 4000);
+
+      } catch {
+        alert('Could not reach the server. Make sure app.py is running on port 5000.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Survey';
+      }
+    });
+
+    // ---- Render submissions ----
+    async function renderSubmissions() {
+      const list = document.getElementById('entriesList');
+      list.innerHTML = '<div class="empty-state"><div class="icon">⏳</div><p>Loading…</p></div>';
+
+      try {
+        const res  = await fetch(`${API}/submissions`);
+        const json = await res.json();
+        const all  = json.data || [];
+
+        document.getElementById('countBadge').textContent = all.length;
+
+        if (all.length === 0) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <div class="icon">📋</div>
+              <p>No responses yet.</p>
+            </div>`;
+          return;
+        }
+
+        list.innerHTML = `<div class="entry-list">${all.map(e => `
+          <div class="entry-card">
+            <div class="entry-name">${escHtml(e.name)}</div>
+            <div class="entry-detail">✉️ ${escHtml(e.email)}</div>
+            <div class="entry-detail">📱 ${escHtml(e.mobile)}</div>
+            <div class="entry-time">${new Date(e.created_at).toLocaleString()}</div>
+          </div>`).join('')}
+        </div>`;
+
+      } catch {
+        list.innerHTML = '<div class="empty-state"><p>Could not load data. Is the server running?</p></div>';
+      }
+    }
+
+    async function clearAll() {
+      if (!confirm('Delete all survey responses from the database?')) return;
+      try {
+        await fetch(`${API}/submissions`, { method: 'DELETE' });
+        renderSubmissions();
+      } catch {
+        alert('Could not reach the server.');
+      }
+    }
+
+    function escHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+</body>
+</html>
