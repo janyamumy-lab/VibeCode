@@ -6,25 +6,10 @@ header('Access-Control-Allow-Headers: Content-Type');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
-$conn = new mysqli('localhost', 'root', '', 'members_db');
-if ($conn->connect_error) {
-    die(json_encode(['ok' => false, 'error' => 'DB: ' . $conn->connect_error]));
-}
-$conn->set_charset('utf8mb4');
-
-// Auto-create table
-$conn->query("CREATE TABLE IF NOT EXISTS game_scores (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
-    player_name VARCHAR(100) NOT NULL,
-    category    ENUM('farm','wild','ocean') NOT NULL,
-    stars       TINYINT    NOT NULL DEFAULT 1,
-    pairs_found TINYINT    NOT NULL DEFAULT 0,
-    attempts    SMALLINT   NOT NULL DEFAULT 0,
-    time_sec    SMALLINT   NOT NULL DEFAULT 0,
-    played_at   DATETIME   NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_player   (player_name),
-    INDEX idx_category (category)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+// DB Connection (reads env vars on Railway, falls back to XAMPP defaults)
+require_once __DIR__ . '/db.php';
+$conn = getDB();
+ensureSchema($conn);
 
 $method = $_SERVER['REQUEST_METHOD'];
 $action = trim($_GET['action'] ?? '');

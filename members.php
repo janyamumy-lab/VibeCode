@@ -205,14 +205,10 @@
 <body>
 
 <?php
-$host   = 'localhost';
-$user   = 'root';
-$pass   = '';
-$dbname = 'members_db';
-
-$conn = new mysqli($host, $user, $pass, $dbname);
-$db_ok = !$conn->connect_error;
-if ($db_ok) $conn->set_charset('utf8mb4');
+require_once __DIR__ . '/db.php';
+$conn  = tryDB();
+$db_ok = $conn !== null;
+if ($db_ok) ensureSchema($conn);
 
 $members = [];
 $total   = 0;
